@@ -1,0 +1,70 @@
+{% extends "template.njk" %}
+
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+
+{% block content %}
+  {{ govukBackLink({
+    text: "Back to task",
+    href: "/tasks/" + task.id
+  }) }}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-xl">Update task status</h1>
+
+      <p class="govuk-body-l">{{ task.title }}</p>
+
+      {% if error %}
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: [
+            {
+              text: error,
+              href: "#status"
+            }
+          ]
+        }) }}
+      {% endif %}
+
+      <form action="/tasks/{{ task.id }}/edit-status" method="post" novalidate>
+        {{ govukRadios({
+          name: "status",
+          fieldset: {
+            legend: {
+              text: "Select the new status",
+              classes: "govuk-fieldset__legend--m"
+            }
+          },
+          items: [
+            {
+              value: "TODO",
+              text: "To do",
+              checked: task.status == "TODO"
+            },
+            {
+              value: "IN_PROGRESS",
+              text: "In progress",
+              checked: task.status == "IN_PROGRESS"
+            },
+            {
+              value: "COMPLETED",
+              text: "Completed",
+              checked: task.status == "COMPLETED"
+            }
+          ]
+        }) }}
+
+        <div class="govuk-button-group">
+          {{ govukButton({
+            text: "Update status"
+          }) }}
+
+          <a class="govuk-link" href="/tasks/{{ task.id }}">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}

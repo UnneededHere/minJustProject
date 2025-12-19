@@ -1,0 +1,80 @@
+{% extends "template.njk" %}
+
+{% from "govuk/components/table/macro.njk" import govukTable %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/tag/macro.njk" import govukTag %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      <h1 class="govuk-heading-xl">Tasks</h1>
+
+      {% if error %}
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: [
+            {
+              text: error
+            }
+          ]
+        }) }}
+      {% endif %}
+
+      <p class="govuk-body">
+        {{ govukButton({
+          text: "Create new task",
+          href: "/tasks/create"
+        }) }}
+      </p>
+
+      {% if tasks and tasks.length > 0 %}
+        <table class="govuk-table">
+          <caption class="govuk-table__caption govuk-table__caption--m">All tasks</caption>
+          <thead class="govuk-table__head">
+            <tr class="govuk-table__row">
+              <th scope="col" class="govuk-table__header">Title</th>
+              <th scope="col" class="govuk-table__header">Status</th>
+              <th scope="col" class="govuk-table__header">Due date</th>
+              <th scope="col" class="govuk-table__header">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="govuk-table__body">
+            {% for task in tasks %}
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">
+                  <a href="/tasks/{{ task.id }}" class="govuk-link">{{ task.title }}</a>
+                </td>
+                <td class="govuk-table__cell">
+                  {% if task.status == 'TODO' %}
+                    {{ govukTag({ text: "To do", classes: "govuk-tag--grey" }) }}
+                  {% elif task.status == 'IN_PROGRESS' %}
+                    {{ govukTag({ text: "In progress", classes: "govuk-tag--blue" }) }}
+                  {% elif task.status == 'COMPLETED' %}
+                    {{ govukTag({ text: "Completed", classes: "govuk-tag--green" }) }}
+                  {% else %}
+                    {{ govukTag({ text: task.status }) }}
+                  {% endif %}
+                </td>
+                <td class="govuk-table__cell">
+                  {% if task.dueDateTime %}
+                    {{ task.dueDateTime | replace('T', ' ') | truncate(16, true, '') }}
+                  {% else %}
+                    -
+                  {% endif %}
+                </td>
+                <td class="govuk-table__cell">
+                  <a href="/tasks/{{ task.id }}/edit-status" class="govuk-link">Update status</a>
+                  <span class="govuk-visually-hidden">|</span>
+                  <a href="/tasks/{{ task.id }}/delete" class="govuk-link govuk-link--no-visited-state">Delete</a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p class="govuk-body">No tasks found. Create a new task to get started.</p>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,36 @@
+# OS files
+.DS_Store
+*.log
+
+# IDEs
+.idea/
+*.iml
+*.iws
+*.ipr
+.project
+.settings/
+.classpath
+.factorypath
+
+# Backend build artifacts
+hmcts-dev-test-backend-master/build/
+hmcts-dev-test-backend-master/.gradle/
+*.class
+
+# Frontend build artifacts and dependencies
+hmcts-dev-test-frontend-master/node_modules/
+hmcts-dev-test-frontend-master/dist/
+hmcts-dev-test-frontend-master/public/
+hmcts-dev-test-frontend-master/src/main/views/govuk/
+hmcts-dev-test-frontend-master/coverage/
+hmcts-dev-test-frontend-master/.nyc_output/
+hmcts-dev-test-frontend-master/.eslintcache
+
+# Yarn
+hmcts-dev-test-frontend-master/.yarn/*
+!hmcts-dev-test-frontend-master/.yarn/cache/*
+!hmcts-dev-test-frontend-master/.yarn/patches
+!hmcts-dev-test-frontend-master/.yarn/plugins
+!hmcts-dev-test-frontend-master/.yarn/releases
+!hmcts-dev-test-frontend-master/.yarn/sdks
+!hmcts-dev-test-frontend-master/.yarn/versions

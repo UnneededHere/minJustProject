@@ -1,0 +1,86 @@
+{% extends "template.njk" %}
+
+{% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/tag/macro.njk" import govukTag %}
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+
+{% block content %}
+  {{ govukBackLink({
+    text: "Back to tasks",
+    href: "/tasks"
+  }) }}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-xl">{{ task.title }}</h1>
+
+      {{ govukSummaryList({
+        rows: [
+          {
+            key: {
+              text: "ID"
+            },
+            value: {
+              text: task.id
+            }
+          },
+          {
+            key: {
+              text: "Title"
+            },
+            value: {
+              text: task.title
+            }
+          },
+          {
+            key: {
+              text: "Description"
+            },
+            value: {
+              text: task.description if task.description else "No description provided"
+            }
+          },
+          {
+            key: {
+              text: "Status"
+            },
+            value: {
+              html: govukTag({ text: "To do", classes: "govuk-tag--grey" }) if task.status == 'TODO' else (govukTag({ text: "In progress", classes: "govuk-tag--blue" }) if task.status == 'IN_PROGRESS' else (govukTag({ text: "Completed", classes: "govuk-tag--green" }) if task.status == 'COMPLETED' else govukTag({ text: task.status })))
+            },
+            actions: {
+              items: [
+                {
+                  href: "/tasks/" + task.id + "/edit-status",
+                  text: "Change",
+                  visuallyHiddenText: "status"
+                }
+              ]
+            }
+          },
+          {
+            key: {
+              text: "Due date/time"
+            },
+            value: {
+              text: task.dueDateTime | replace('T', ' ') if task.dueDateTime else "Not set"
+            }
+          }
+        ]
+      }) }}
+
+      <div class="govuk-button-group">
+        {{ govukButton({
+          text: "Update status",
+          href: "/tasks/" + task.id + "/edit-status"
+        }) }}
+
+        {{ govukButton({
+          text: "Delete task",
+          classes: "govuk-button--warning",
+          href: "/tasks/" + task.id + "/delete"
+        }) }}
+      </div>
+    </div>
+  </div>
+{% endblock %}

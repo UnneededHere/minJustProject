@@ -1,0 +1,123 @@
+{% extends "template.njk" %}
+
+{% from "govuk/components/input/macro.njk" import govukInput %}
+{% from "govuk/components/textarea/macro.njk" import govukTextarea %}
+{% from "govuk/components/select/macro.njk" import govukSelect %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+{% from "govuk/components/date-input/macro.njk" import govukDateInput %}
+
+{% block content %}
+  {{ govukBackLink({
+    text: "Back to tasks",
+    href: "/tasks"
+  }) }}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-xl">Create a new task</h1>
+
+      {% if error %}
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: [
+            {
+              text: error,
+              href: "#title"
+            }
+          ]
+        }) }}
+      {% endif %}
+
+      <form action="/tasks/create" method="post" novalidate>
+        {{ govukInput({
+          label: {
+            text: "Task title",
+            classes: "govuk-label--m"
+          },
+          id: "title",
+          name: "title",
+          value: formData.title if formData else ""
+        }) }}
+
+        {{ govukTextarea({
+          label: {
+            text: "Description (optional)",
+            classes: "govuk-label--m"
+          },
+          id: "description",
+          name: "description",
+          value: formData.description if formData else "",
+          hint: {
+            text: "Add any relevant details about this task"
+          }
+        }) }}
+
+        {{ govukSelect({
+          id: "status",
+          name: "status",
+          label: {
+            text: "Status",
+            classes: "govuk-label--m"
+          },
+          items: [
+            {
+              value: "TODO",
+              text: "To do",
+              selected: (formData.status == "TODO" if formData else true)
+            },
+            {
+              value: "IN_PROGRESS",
+              text: "In progress",
+              selected: formData.status == "IN_PROGRESS" if formData else false
+            },
+            {
+              value: "COMPLETED",
+              text: "Completed",
+              selected: formData.status == "COMPLETED" if formData else false
+            }
+          ]
+        }) }}
+
+        {{ govukInput({
+          label: {
+            text: "Due date",
+            classes: "govuk-label--m"
+          },
+          hint: {
+            text: "For example, 2024-12-31"
+          },
+          id: "dueDate",
+          name: "dueDate",
+          type: "date",
+          classes: "govuk-input--width-10",
+          value: formData.dueDate if formData else ""
+        }) }}
+
+        {{ govukInput({
+          label: {
+            text: "Due time (optional)",
+            classes: "govuk-label--m"
+          },
+          hint: {
+            text: "For example, 14:30"
+          },
+          id: "dueTime",
+          name: "dueTime",
+          type: "time",
+          classes: "govuk-input--width-5",
+          value: formData.dueTime if formData else ""
+        }) }}
+
+        <div class="govuk-button-group">
+          {{ govukButton({
+            text: "Create task"
+          }) }}
+
+          <a class="govuk-link" href="/tasks">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}

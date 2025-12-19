@@ -1,0 +1,48 @@
+{% extends "template.njk" %}
+
+{% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+
+{% block content %}
+  {{ govukBackLink({
+    text: "Back to task",
+    href: "/tasks/" + task.id
+  }) }}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-xl">Delete task</h1>
+
+      {% if error %}
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: [
+            {
+              text: error
+            }
+          ]
+        }) }}
+      {% endif %}
+
+      {{ govukWarningText({
+        text: "You are about to delete the task: " + task.title,
+        iconFallbackText: "Warning"
+      }) }}
+
+      <p class="govuk-body">This action cannot be undone. Once deleted, the task and all its details will be permanently removed.</p>
+
+      <form action="/tasks/{{ task.id }}/delete" method="post">
+        <div class="govuk-button-group">
+          {{ govukButton({
+            text: "Delete task",
+            classes: "govuk-button--warning"
+          }) }}
+
+          <a class="govuk-link" href="/tasks/{{ task.id }}">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}
